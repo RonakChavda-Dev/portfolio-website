@@ -1,0 +1,22 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+/* A low silver glow behind the mark, painted large enough to fade to zero */
+.wrap::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--midtone-rgb) / 0.11), rgb(var(--midtone-rgb) / 0.03) 55%, rgb(var(--midtone-rgb) / 0));
+}
+.object {
+  position: absolute;
+  inset: 0;
+}
+.object :global(svg) {
+  width: 78%;
+  height: 78%;
+}

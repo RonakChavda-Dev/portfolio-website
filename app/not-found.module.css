@@ -1,0 +1,88 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* Ink backdrop with faint neutral drifts that fade to zero before any edge */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(45% 45% at 100% 100%, rgb(var(--midtone-rgb) / 0.05), rgb(var(--midtone-rgb) / 0) 70%),
+    radial-gradient(45% 40% at 0% 0%, rgb(var(--support-rgb) / 0.16), rgb(var(--support-rgb) / 0) 70%),
+    var(--sg-ink);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  color: var(--sg-paper);
+  border-radius: 12px;
+}
+.mark {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+  padding-block: clamp(2rem, 1rem + 4vw, 4rem);
+}
+@media (min-width: 60rem) {
+  .main {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+}
+
+.message {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+.title {
+  display: grid;
+  gap: 0.75rem;
+}
+.code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: max-content;
+  padding: 0.3rem 0.8rem 0.3rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(var(--accent-rgb) / 0.5);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+}
+.heading {
+  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.copy {
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+.play {
+  min-width: 0;
+}

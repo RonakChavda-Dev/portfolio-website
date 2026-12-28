@@ -35,3 +35,6 @@ _originals/
 # ----- Files written by the Next.js dev tool for AI assistants -----
 AGENTS.md
 CLAUDE.md
+
+# ----- Local archive of earlier rebuilds (kept out of the build) -----
+_archive/

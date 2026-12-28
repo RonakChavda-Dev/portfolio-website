@@ -1,0 +1,158 @@
+.footer {
+  position: relative;
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+  padding: 0 0 clamp(1.5rem, 3vw, 2rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Soft silver halo rising from the bottom, masked to zero before the top edge */
+.halo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(70% 80% at 50% 100%, rgb(var(--support-rgb) / 0.2), rgb(var(--support-rgb) / 0) 75%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
+  mask-image: linear-gradient(180deg, transparent, #000 40%);
+}
+.footer[data-glowing] .halo {
+  background:
+    radial-gradient(340px circle at var(--mx) var(--my), rgb(var(--midtone-rgb) / 0.04), rgb(var(--midtone-rgb) / 0) 70%),
+    radial-gradient(70% 80% at 50% 100%, rgb(var(--support-rgb) / 0.2), rgb(var(--support-rgb) / 0) 75%);
+}
+
+/* The ASCII name spans the content width: its font size is derived from the
+   container width and the longest line, so it never overflows or looks lost. */
+.asciiWrap {
+  container-type: inline-size;
+  overflow: hidden;
+}
+@property --glow-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+/* Characters rest in Accent, with a faint Support sheen on the top rows, and brighten
+   subtly near the pointer: a radial gradient clipped to the glyphs, not a blurred overlay. */
+.ascii {
+  margin: 0;
+  width: max-content;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: clamp(3px, 1.02vw, 13.5px);
+  font-size: calc(100cqw / (var(--cols, 100) * var(--ch, 0.61)));
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--sg-accent);
+  background:
+    radial-gradient(
+      var(--glow-r) circle at var(--ax, -999px) var(--ay, -999px),
+      rgb(var(--midtone-rgb) / 0.4),
+      rgb(var(--support-rgb) / 0.5) 45%,
+      rgb(var(--support-rgb) / 0) 100%
+    ),
+    linear-gradient(180deg, var(--sg-support), var(--sg-accent) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: --glow-r 0.8s var(--ease-out);
+  user-select: none;
+}
+.footer[data-glowing] .ascii {
+  --glow-r: 170px;
+}
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .ascii {
+    color: var(--sg-support);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -0.4rem;
+  border-radius: 10px;
+  transition: filter 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover {
+    filter: drop-shadow(0 0 8px rgb(var(--midtone-rgb) / 0.25));
+  }
+}
+.mark {
+  width: 2rem;
+  height: 2rem;
+  color: var(--sg-paper);
+}
+.meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  transition: color 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .top:hover {
+    color: var(--sg-paper);
+  }
+}
+.top :global(.icon) {
+  transition: transform 0.25s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .top:hover :global(.icon) {
+    transform: translateY(-1px);
+  }
+}
+/* Phones: the ASCII name would shrink below legibility, so the footer keeps just its bar */
+@media (max-width: 30rem) {
+  .asciiWrap {
+    display: none;
+  }
+  .footer {
+    margin-top: clamp(3.5rem, 12vw, 4.5rem);
+  }
+  .bottom {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "logo top"
+      "meta meta";
+    gap: 0.5rem 1rem;
+  }
+  .logo {
+    grid-area: logo;
+  }
+  .top {
+    grid-area: top;
+    justify-self: end;
+  }
+  .meta {
+    grid-area: meta;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top:hover :global(.icon) {
+    transform: none;
+  }
+}
