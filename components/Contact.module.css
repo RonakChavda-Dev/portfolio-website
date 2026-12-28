@@ -1,52 +1,130 @@
-.contact { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding-top: 40px; padding-bottom: clamp(40px, 5vw, 70px); }
-.glow {
-  position: absolute; z-index: -1; left: 50%; top: 45%; width: min(1100px, 140vw); height: 600px;
-  transform: translate(-50%, -50%); border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(200, 244, 58, 0.55), rgba(200, 244, 58, 0) 65%);
-  filter: blur(20px);
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
 }
 
-/* Ring of tiles: a big circle that turns; the box only shows its top part */
-.arc { position: relative; height: clamp(190px, 22vw, 290px); overflow: hidden; margin-bottom: 10px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
-  mask-image: linear-gradient(to bottom, #000 60%, transparent); }
-.ring {
-  --R: clamp(200px, 30vw, 400px);
-  position: absolute; left: 50%; top: calc(50px + var(--R)); width: 0; height: 0;
-  animation: spin 70s linear infinite;
+.email {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
-.ring span {
-  position: absolute; left: -38px; top: -38px; width: 76px; height: 76px; border-radius: 22px;
-  display: grid; place-items: center;
-  transform: rotate(var(--a)) translateY(calc(-1 * var(--R)));
-  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.4);
+/* A low glow behind the address, fading to zero well inside the card */
+.email::after {
+  content: none;
 }
-.ring svg { width: 30px; height: 30px; }
-.t0 { background: var(--pop-bg); color: var(--pop-fg); }
-.t1 { background: var(--lime); color: var(--on-lime); }
-.t2 { background: var(--card); color: var(--ink); }
-
-.inner { display: flex; flex-direction: column; align-items: center; }
-.big { font-size: clamp(48px, 8vw, 116px); letter-spacing: -0.045em; margin-top: 12px; }
-.sub { color: var(--ink-2); max-width: 54ch; margin-top: 18px; font-size: 17px; }
-.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
-.socials a {
-  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
-  font-size: 14px; font-weight: 500; background: var(--glass); border: 1px solid var(--line);
-  transition: background 0.25s, color 0.25s;
+.address {
+  margin-block: 0.5rem 2rem;
+  font-size: clamp(1.375rem, 0.9rem + 2.4vw, 2.375rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
-.socials a:hover { background: var(--ink); color: var(--on-ink); }
-.socials svg { width: 15px; height: 15px; }
+.address span {
+  user-select: all;
+  -webkit-user-select: all;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+.status {
+  order: 3;
+  flex-basis: 100%;
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.status[data-status="copied"] {
+  color: var(--sg-paper);
+}
+.status[data-status="failed"] {
+  color: var(--ob-midtone);
+}
 
-/* a softer green light in dark mode */
-:global([data-theme="dark"]) .glow { opacity: 0.4; }
+.list {
+  display: grid;
+}
+.row {
+  display: grid;
+  grid-template-columns: 2.25rem 6.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.4rem 0.6rem 0.4rem 0.4rem;
+  border-radius: 12px;
+  transition: background-color 0.35s;
+}
+.list li + li .row {
+  box-shadow: 0 -1px 0 var(--line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: rgb(var(--accent-rgb) / 0.4);
+  }
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sg-ink);
+}
+.icon :global(.icon) {
+  width: 1rem;
+  height: 1rem;
+}
+.label {
+  font-weight: 600;
+}
+.handle {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arrow {
+  color: var(--muted);
+  transition:
+    transform 0.25s var(--ease-out),
+    color 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .arrow {
+    color: var(--sg-paper);
+    transform: translate(1px, -1px);
+  }
+}
 
-/* Phones: smaller tiles on a tighter ring, so the top doesn't feel crowded */
-@media (max-width: 900px) {
-  .arc { height: 150px; }
-  .ring { --R: 230px; top: calc(40px + var(--R)); }
-  .ring span { width: 56px; height: 56px; left: -28px; top: -28px; border-radius: 16px; }
-  .ring svg { width: 22px; height: 22px; }
-  .big { font-size: clamp(44px, 13vw, 64px); }
-  .sub { font-size: 16px; }
+@media (max-width: 52rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 26rem) {
+  .row {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  }
+  .handle {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -0.4rem;
+    font-size: 0.875rem;
+  }
+  .label {
+    grid-column: 2;
+  }
+  .arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .icon {
+    grid-row: 1 / span 2;
+  }
 }

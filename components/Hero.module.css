@@ -1,129 +1,82 @@
-.hero { padding-top: 76px; }
-.card {
-  position: relative; overflow: hidden; isolation: isolate;
-  /* the card slowly turns pure black toward the right, the same black as the photo's background,
-     so the photo blends in and looks like part of the card */
+.hero {
+  position: relative;
+  display: flex;
+  margin-top: -4.5rem; /* run the backdrop up behind the header */
+  /* Fill the first screen and centre the content in the space below the header */
+  padding: calc(4.5rem + clamp(1.5rem, 4vh, 3rem)) 0 clamp(1.5rem, 4vh, 3rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Black and white: Ink with a broad silver lift behind the mark and a faint
+   Support drift in the top corner. Every layer fades to zero well inside the section. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse 45% 70% at 76% 45%, #000 0%, #000 45%, transparent 100%),
-    linear-gradient(100deg, var(--dark) 0%, var(--dark) 38%, #000 72%);
-  color: #fff; border: 1px solid var(--dark-edge);
-  border-radius: 32px;
-  min-height: min(820px, calc(100svh - 96px));
-  padding: clamp(28px, 4vw, 52px);
-  display: grid; grid-template-columns: 1.2fr 0.8fr; grid-template-rows: 1fr auto;
-  column-gap: 40px; row-gap: 40px;
+    radial-gradient(34% 40% at 50% 30%, rgb(var(--midtone-rgb) / 0.06), rgb(var(--midtone-rgb) / 0) 72%),
+    radial-gradient(40% 40% at 0% 0%, rgb(var(--support-rgb) / 0.16), rgb(var(--support-rgb) / 0) 72%);
 }
 
-/* soft green light behind the photo */
-.glow {
-  position: absolute; z-index: -1; width: 620px; height: 620px; right: -60px; top: -40px;
-  display: none;
-}
-@keyframes pulse { 50% { opacity: 0.55; transform: scale(1.1); } }
-
-/* ----- Words (left) ----- */
-.copy { align-self: center; max-width: 640px; }
-.status {
-  display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px;
-  padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--dark-line); color: rgba(255, 255, 255, 0.85);
-}
-.hello { color: var(--lime); font-size: 19px; font-weight: 500; }
-.title { font-size: clamp(46px, 6.6vw, 96px); line-height: 0.98; margin-top: 10px; letter-spacing: -0.04em; }
-.title em { color: var(--lime); padding-right: 0.06em; }
-.cta { display: flex; align-items: center; gap: 22px; margin-top: 34px; flex-wrap: wrap; }
-.ghost {
-  font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.85);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
-}
-.ghost:hover { color: var(--lime); border-color: var(--lime); }
-
-/* ----- Photo (right) ----- */
-/* Photo fills the right side of the card, top to bottom, and fades into the dark.
-   It shows the whole photo (not zoomed in), so the face is smaller than before. */
-.visual {
-  position: absolute; z-index: -1; top: 7%; bottom: 17%; right: 9%;
-  aspect-ratio: 900 / 1599;
-}
-.photo {
-  position: absolute; inset: 0; margin: 0; transition: transform 0.6s var(--ease);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%, #000 78%, transparent 100%),
-    linear-gradient(to top, transparent 0%, #000 30%, #000 88%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0%, #000 28%, #000 78%, transparent 100%),
-    linear-gradient(to top, transparent 0%, #000 30%, #000 88%, transparent 100%);
-  mask-composite: intersect;
-}
-.photo img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
-  filter: brightness(1.1);
-  animation: breathe 14s ease-in-out infinite alternate;
-}
-@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.04); } }
-
-/* ----- Floating tags ----- */
-.float {
-  position: absolute; z-index: 2; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
-  font-size: 13.5px; font-weight: 500; color: var(--on-lime); background: #fff;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-  animation: bob 5s ease-in-out infinite;
-}
-.f1 { --rot: -10deg; transform: rotate(-10deg); top: 26%; left: -8%; }
-.f2 { --rot: 8deg; transform: rotate(8deg); top: 50%; right: -12%; background: var(--lime); animation-delay: -2.5s; }
-
-/* ----- Spinning badge ----- */
-.badge {
-  position: absolute; z-index: 3; top: 12%; right: -30px; width: 96px; height: 96px; border-radius: 50%;
-  background: var(--dark); border: 1px solid var(--dark-line); color: var(--lime);
-  display: grid; place-items: center;
-}
-.badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 16s linear infinite; }
-.badge text { font: 600 9.5px var(--f-sans); letter-spacing: 0.14em; fill: rgba(255, 255, 255, 0.8); }
-.badge > svg:last-child { position: static; width: 20px; height: 20px; animation: spin 8s linear infinite reverse; }
-
-/* ----- Glass box ----- */
-.builds {
-  position: absolute; z-index: 3; bottom: 28px; left: -30%;
-  padding: 12px; border-radius: 18px; width: 200px;
-  background: rgba(20, 24, 19, 0.55); border: 1px solid var(--dark-line);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-}
-.builds small { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.6); margin: 0 0 8px 4px; }
-.builds div { display: flex; flex-wrap: wrap; gap: 5px; }
-.builds span {
-  font: 500 11.5px var(--f-mono); padding: 4px 8px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09); color: rgba(255, 255, 255, 0.85);
+.inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 5vh, 3.5rem);
 }
 
-/* ----- Bottom row ----- */
-.bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
-.small { max-width: 300px; font-size: 14.5px; color: rgba(255, 255, 255, 0.65); }
-.stats { display: flex; gap: clamp(20px, 3vw, 44px); }
-.stat { display: flex; flex-direction: column; gap: 6px; min-width: 110px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
-.stat span:last-child { font-size: 13px; color: rgba(255, 255, 255, 0.6); }
-.num { font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
-.num b { font-weight: 600; }
-
-@media (max-width: 900px) {
-  .card {
-    background: radial-gradient(ellipse 80% 40% at 50% 22%, #000 40%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 35%, var(--dark) 75%);
-    grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; row-gap: 36px; }
-  .visual { position: relative; z-index: 0; order: -1; top: auto; bottom: auto; right: auto; width: min(230px, 60vw); margin: 0 auto -50px; }
-  .glow { right: 50%; transform: translateX(50%); top: -120px; width: 480px; height: 480px; animation: none; opacity: 0.8; }
-  .f1 { left: -14%; }
-  .f2 { right: -16%; }
-  .badge { width: 78px; height: 78px; right: -26px; }
-  .builds { display: none; }
-  .stats { width: 100%; justify-content: space-between; gap: 14px; }
-  .stat { min-width: 0; flex: 1; }
+/* Logo above, name below, everything centred */
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
 }
 
-/* Round social buttons in the bottom row */
-.socials { display: flex; gap: 8px; }
-.socials a {
-  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.85);
-  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.3s var(--ease);
+.title {
+  font-size: clamp(3.5rem, 1rem + 11.5vw, 11.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-wrap: nowrap;
+  color: var(--sg-paper);
 }
-.socials a:hover { background: var(--lime); color: var(--on-lime); border-color: var(--lime); transform: translateY(-3px); }
-.socials svg { width: 18px; height: 18px; }
+.line {
+  display: block;
+}
+.line + .line {
+  color: var(--sg-midtone);
+}
+
+.object {
+  width: clamp(8rem, 4rem + 11vw, 15rem);
+}
+
+.foot {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.leadLine {
+  display: block;
+}
+.lead {
+  max-width: 26rem;
+  color: var(--sg-midtone);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+}
+
+/* Tablets and phones: one column, smaller name */
+@media (max-width: 48rem) {
+  .title {
+    font-size: clamp(3.25rem, 0.5rem + 17vw, 7.5rem);
+  }
+}

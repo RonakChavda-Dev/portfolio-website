@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="184" viewBox="0 0 880 184" role="img" aria-labelledby="title">
+  <title id="title">Ronak Chavda</title>
+  <defs>
+    <linearGradient id="background" x2="100%" y2="100%">
+      <stop stop-color="#060709"/>
+      <stop offset="1" stop-color="#23262B"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="879" height="183" rx="12" fill="url(#background)" stroke="#4D535C"/>
+  <g fill="#FAFBFF" font-family="monospace" font-size="12.5" xml:space="preserve">
+    <text x="32" y="39">8888888b.                            888            .d8888b.  888                             888</text>
+    <text x="32" y="56">888   Y88b                           888           d88P  Y88b 888                             888</text>
+    <text x="32" y="73">888    888                           888           888    888 888                             888</text>
+    <text x="32" y="90">888   d88P .d88b.  88888b.   8888b.  888  888      888        88888b.   8888b.  888  888  .d88888  8888b.</text>
+    <text x="32" y="107">8888888P&quot; d88&quot;&quot;88b 888 &quot;88b     &quot;88b 888 .88P      888        888 &quot;88b     &quot;88b 888  888 d88&quot; 888     &quot;88b</text>
+    <text x="32" y="124">888 T88b  888  888 888  888 .d888888 888888K       888    888 888  888 .d888888 Y88  88P 888  888 .d888888</text>
+    <text x="32" y="141">888  T88b Y88..88P 888  888 888  888 888 &quot;88b      Y88b  d88P 888  888 888  888  Y8bd8P  Y88b 888 888  888</text>
+    <text x="32" y="158">888   T88b &quot;Y88P&quot;  888  888 &quot;Y888888 888  888       &quot;Y8888P&quot;  888  888 &quot;Y888888   Y88P    &quot;Y88888 &quot;Y888888</text>
+  </g>
+</svg>

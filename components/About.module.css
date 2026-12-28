@@ -1,49 +1,117 @@
-.title { max-width: 16ch; }
-.grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(30px, 5vw, 80px); margin-top: 56px; align-items: start; }
-
-.photoCard { position: sticky; top: 100px; }
-.photo { position: relative; border-radius: var(--r); overflow: hidden; background: #000; aspect-ratio: 4 / 4.8; }
-.photo img {
-  /* the whole photo fits in, so it looks zoomed out; its black background blends in */
-  position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none;
-  transform: translateX(-50%);
-  filter: grayscale(1) contrast(1.1); transition: filter 0.6s, transform 0.8s var(--ease);
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
 }
-.photoCard:hover .photo img { filter: grayscale(0); transform: translateX(-50%) scale(1.04); }
-.who { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
-.who b { display: block; font-size: 17px; font-weight: 600; }
-.who small { color: var(--muted); font-size: 14px; }
-.socials { display: flex; gap: 6px; }
-.socials a {
-  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-  border: 1px solid var(--line-strong); transition: background 0.25s, color 0.25s, transform 0.3s var(--ease);
-}
-.socials a:hover { background: var(--pop-bg); color: var(--pop-fg); transform: translateY(-3px); }
-.socials svg { width: 16px; height: 16px; }
 
-.story { display: flex; flex-direction: column; gap: 16px; font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-2); }
-.timeline { margin-top: 40px; border-top: 1px solid var(--ink); }
-.tRow {
-  display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 16px; align-items: center;
-  padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 15.5px;
+/* The photo's pure-black backdrop maps onto Ink through `lighten`,
+   and four-edge masks fade every side to zero so no box ever shows. */
+.portrait {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  max-width: 23rem;
+  justify-self: center;
+  width: 100%;
 }
-.tRow b { font-weight: 600; }
-.tRow span { color: var(--muted); }
-.years { font: 400 14px var(--f-mono); color: var(--ink) !important; }
-
-.stack { margin-top: 40px; display: flex; flex-direction: column; gap: 18px; }
-.group small { display: block; font: 500 12px var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
-.group div { display: flex; flex-wrap: wrap; gap: 8px; }
-.group span {
-  font-size: 14px; padding: 7px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
-  transition: background 0.25s, border-color 0.25s;
+/* The photo sits on a pad of its own backdrop colour (rgb 1 1 1, sampled from the
+   image), which then fades slowly into the page. The photo's edges fade into that
+   pad, so the two meet where they are the same colour and no edge can show.
+   closest-side on an oversized box means the pad reaches zero before its own edge. */
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: -22% -38%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(1 1 1) 0%,
+    rgb(1 1 1) 45%,
+    rgb(1 1 1 / 0.75) 62%,
+    rgb(1 1 1 / 0.4) 78%,
+    rgb(1 1 1 / 0.12) 90%,
+    rgb(1 1 1 / 0) 100%
+  );
 }
-.group span:hover { background: var(--lime); border-color: var(--lime); color: var(--on-lime); }
+.portrait img {
+  width: 100%;
+  height: auto;
+  -webkit-mask-image:
+    radial-gradient(ellipse 50% 50% at 50% 46%, #000 60%, transparent 100%),
+    linear-gradient(180deg, #000 70%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 50% 50% at 50% 46%, #000 60%, transparent 100%),
+    linear-gradient(180deg, #000 70%, transparent 98%);
+  mask-composite: intersect;
+}
 
-@media (max-width: 860px) {
-  .grid { grid-template-columns: 1fr; }
-  .photoCard { position: static; width: 100%; max-width: 420px; margin-inline: auto; text-align: center; }
-  .who { justify-content: center; }
-  .tRow { grid-template-columns: 1fr auto; }
-  .tRow span:nth-child(2) { display: none; }
+.text {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 40rem;
+  color: var(--sg-midtone);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.72;
+}
+.greeting {
+  color: var(--sg-paper);
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+.text p:nth-child(2) {
+  color: var(--sg-paper);
+}
+
+.quote {
+  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem);
+}
+/* A short glowing silver rule above the quote */
+.quoteRule {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-bottom: 1.5rem;
+  border-radius: 2px;
+  background: var(--sg-paper);
+  box-shadow: 0 0 12px 1px rgb(var(--paper-rgb) / 0.28);
+}
+.quoteText {
+  margin: 0;
+}
+.quoteText p {
+  max-width: 54rem;
+  color: var(--sg-paper);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.625rem);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+.quoteCredit {
+  margin-top: 1.25rem;
+  color: var(--sg-midtone);
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 60rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Same uncropped portrait as on desktop, just smaller, so the fade keeps its shape */
+  .portrait {
+    max-width: 15.5rem;
+  }
+  /* Keep the pad inside the screen: mobile browsers widen the page to fit it otherwise */
+  .portrait::before {
+    inset: -12% max(-45%, calc((15.5rem - 100vw) / 2 + 0.5rem));
+  }
 }
