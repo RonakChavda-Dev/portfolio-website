@@ -1,4 +1,4 @@
-# ronakchavda.dev: build standard (v5)
+# ronakchavda.dev: build standard (v3)
 
 This is the design system as built, last revised on 28 Dec 2026. The owner's brand guide is [`brand.md`](../brand.md). Where Ronak has since decided otherwise, this file records his decision and it wins over brand.md.
 
