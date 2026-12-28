@@ -91,7 +91,7 @@ GSAP only (`components/Motion.tsx`): a brief staggered hero entrance, one-time s
 
 ## Imagery
 
-- **Portrait:** `Ronak 2.png`, uncropped, 23rem wide on desktop and 15.5rem on phones. It sits on a pad of its own backdrop colour that fades slowly into the page, and its edges fade into that pad through an elliptical mask, so no edge can show.
+- **Portrait:** `Ronak 2.png`, uncropped, 23rem wide on desktop and 15.5rem on phones. It sits on a pad of its own backdrop colour that fades slowly into the page, and its edges fade into that pad through a wide elliptical mask (narrower on phones, where the pad is narrower), so no edge can show.
 - **ASCII name:** once, in the footer (`aria-hidden`), sized to the measured monospace character width so it spans the content width. It rests in Accent with a faint Support sheen and brightens subtly near the pointer.
 - **Share image:** `app/opengraph-image.png`, rendered from `scripts/og/og.html` by `scripts/og/render-og.mjs`. Keep it in step with the hero copy.
 

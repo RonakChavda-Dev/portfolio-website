@@ -22,16 +22,16 @@
 .portrait::before {
   content: "";
   position: absolute;
-  inset: -22% -38%;
+  inset: -26% -44%;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
     closest-side,
     rgb(1 1 1) 0%,
-    rgb(1 1 1) 45%,
-    rgb(1 1 1 / 0.75) 62%,
-    rgb(1 1 1 / 0.4) 78%,
-    rgb(1 1 1 / 0.12) 90%,
+    rgb(1 1 1) 58%,
+    rgb(1 1 1 / 0.8) 70%,
+    rgb(1 1 1 / 0.45) 82%,
+    rgb(1 1 1 / 0.14) 92%,
     rgb(1 1 1 / 0) 100%
   );
 }
@@ -39,12 +39,12 @@
   width: 100%;
   height: auto;
   -webkit-mask-image:
-    radial-gradient(ellipse 50% 50% at 50% 46%, #000 60%, transparent 100%),
-    linear-gradient(180deg, #000 70%, transparent 98%);
+    radial-gradient(ellipse 66% 50% at 50% 50%, #000 60%, transparent 100%),
+    linear-gradient(180deg, #000 78%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse 50% 50% at 50% 46%, #000 60%, transparent 100%),
-    linear-gradient(180deg, #000 70%, transparent 98%);
+    radial-gradient(ellipse 66% 50% at 50% 50%, #000 60%, transparent 100%),
+    linear-gradient(180deg, #000 78%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -113,5 +113,14 @@
   /* Keep the pad inside the screen: mobile browsers widen the page to fit it otherwise */
   .portrait::before {
     inset: -12% max(-45%, calc((15.5rem - 100vw) / 2 + 0.5rem));
+  }
+  /* The pad is narrower here, so the photo's sides must fade fully on their own */
+  .portrait img {
+    -webkit-mask-image:
+      radial-gradient(ellipse 52% 50% at 50% 50%, #000 60%, transparent 100%),
+      linear-gradient(180deg, #000 78%, transparent 100%);
+    mask-image:
+      radial-gradient(ellipse 52% 50% at 50% 50%, #000 60%, transparent 100%),
+      linear-gradient(180deg, #000 78%, transparent 100%);
   }
 }

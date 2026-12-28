@@ -2,6 +2,17 @@
 
 All notable changes to [ronakchavda.dev](https://ronakchavda.dev). Versions follow [semantic versioning](https://semver.org).
 
+## [3.0.2] - 2026-12-28
+
+### Changed
+
+- The About portrait shows more of the photo, with a wider fade, without being scaled. It still blends into the page with no visible edge.
+- The README is shorter and focused on the repository: what's inside, how to run it, where things are, deploying and the licence.
+
+### Removed
+
+- Two README screenshots that are no longer used.
+
 ## [3.0.1] - 2026-12-28
 
 ### Changed
@@ -38,6 +49,7 @@ A complete rebuild of the site.
 
 - A redesign with a light/dark theme, a new hero and new sections.
 
+[3.0.2]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v3.0.1...v3.0.2
 [3.0.1]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/RonakChavda-Dev/portfolio-website/releases/tag/v2.0.0
