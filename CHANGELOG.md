@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to [ronakchavda.dev](https://ronakchavda.dev). Versions follow [semantic versioning](https://semver.org).
+
+## [3.0.1] - 2026-12-28
+
+### Changed
+
+- Rewrote the README for a public repository: who I am, what's on the site, the tech stack, how to run it locally, the project structure, deploying and the licence.
+- Added README screenshots in `docs/screenshots/` and this changelog.
+
+## [3.0.0] - 2026-12-28
+
+A complete rebuild of the site.
+
+### Added
+
+- A centred hero with a beveled chrome 3D logo (three.js) that faces the cursor and spins slowly on touch screens.
+- About me, read verbatim from `assets/`, with a portrait that blends into the page and the Mark Twain quote.
+- A projects list with a 3D chrome glyph per project.
+- An On GitHub section built from a committed snapshot (`npm run stats`).
+- Contact with copy-to-clipboard email and every social link.
+- A full-width ASCII name in the footer.
+- An interactive 404 page with physics chrome objects.
+- SEO: metadata, Open Graph and Twitter cards, JSON-LD, `rel="me"`, sitemap with images, robots, a web manifest and Cloudflare `_headers`.
+
+### Changed
+
+- A black-and-white design system with self-hosted Work Sans and Domine fonts.
+- A flat full-width navigation with an animated phone menu.
+- Hover effects are subtle and appear only with a mouse.
+
+### Removed
+
+- The light/dark theme, the old sections and the project screenshots.
+
+## [2.0.0]
+
+- A redesign with a light/dark theme, a new hero and new sections.
+
+[3.0.1]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v3.0.0...v3.0.1
+[3.0.0]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v2.0.0...v3.0.0
+[2.0.0]: https://github.com/RonakChavda-Dev/portfolio-website/releases/tag/v2.0.0
