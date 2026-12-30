@@ -12,6 +12,10 @@ All notable changes to [ronakchavda.dev](https://ronakchavda.dev). Versions foll
 - A soft overhead spotlight with a faint carbon dot grid on the 404 page.
 - These three effects are adapted from [OpenSourceUI](https://opensourceui.in), credited in the footer and the README.
 
+### Changed
+
+- On phones and tablets the contribution calendar no longer scrolls sideways. It shows the year as three stacked blocks of about four months each. Tapping a day keeps its tooltip open, and the tooltip stays on screen.
+
 ## [3.0.2] - 2026-12-28
 
 ### Changed
