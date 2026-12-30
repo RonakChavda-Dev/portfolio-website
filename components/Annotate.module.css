@@ -1,0 +1,66 @@
+/* Annotated Text from OpenSourceUI (https://opensourceui.in), ported from
+   Tailwind and recoloured for the dark palette. See Annotate.tsx. */
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.wrapper {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.decoration {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Silver pen strokes, quiet enough to sit under body copy */
+.wavy {
+  bottom: -0.4em;
+  left: -2%;
+  width: 104%;
+  height: 0.7em;
+  color: rgb(var(--midtone-rgb) / 0.55);
+}
+.underline {
+  bottom: -0.32em;
+  left: -1%;
+  width: 102%;
+  height: 0.5em;
+  color: rgb(var(--midtone-rgb) / 0.6);
+}
+.doubleUnderline {
+  bottom: -0.5em;
+  left: -1%;
+  width: 102%;
+  height: 0.7em;
+  color: rgb(var(--midtone-rgb) / 0.6);
+}
+.arrow {
+  bottom: -0.45em;
+  left: -1%;
+  width: 106%;
+  height: 0.8em;
+  color: rgb(var(--midtone-rgb) / 0.6);
+}
+
+/* A highlighter in the dark: a faint Paper wash behind the words */
+.highlight {
+  left: -4%;
+  bottom: -0.08em;
+  z-index: 0;
+  width: 108%;
+  height: 1.15em;
+  color: rgb(var(--paper-rgb) / 0.12);
+}
+.highlightText {
+  position: relative;
+  z-index: 1;
+  color: var(--sg-paper);
+}

@@ -73,11 +73,16 @@ Self-hosted WOFF2 files from `assets/fonts`, served from `public/fonts` with the
 - **Project rows:** 3D glyph, name, year (with a note when it adds something), the one-line description, the stack as dots, then "Repository" and "Live demo" text links. A demo appears only when it is the repository's homepage and it responds.
 - **Buttons:** `.btn` is a glass pill with one faint highlight sweep; `.btn--primary` is Paper with a soft silver shadow on hover.
 - **Copy email:** tries the Clipboard API, then `execCommand`; if both fail it selects the address. Every outcome is announced in a polite `role="status"` region.
+- **Hand-drawn marks (`components/Annotate.tsx`, OpenSourceUI's Annotated Text):** four on the whole page, no more. The hero line has a pen underline under "someday". About has three: a wavy error squiggle under "didn't work", a highlighter on "re-learn programming" and a double underline under "and, preferably, pay me for" (Ronak's picks, 31 Dec 2026). The strokes are Midtone and the highlighter is Paper at 12%, roughened by one shared SVG filter (`<AnnotateDefs />`). Each draws in once on view and is static under reduced motion or without JavaScript. The source text is unchanged, and the build fails if a marked phrase disappears from it.
 - **Interaction hygiene:** every `:hover` rule sits inside `@media (hover: hover) and (pointer: fine)`. The tap highlight is transparent and mouse or tap focus shows no outline; keyboard focus shows the ring.
 
 ## Motion
 
 GSAP only (`components/Motion.tsx`): a brief staggered hero entrance, one-time section reveals (ScrollTrigger, `once: true`), stat numbers that count up once and a small pop on Copy email. All reverted on unmount and off under `prefers-reduced-motion`. Content is visible without JavaScript.
+
+- **Hero ASCII field (`components/AsciiField.tsx`, OpenSourceUI's ASCII Field):** a canvas of shaded monospace glyphs (`# S % ? 0 u i`) in sculpted noise folds, with a softened centre behind the name. Ambient glyphs are Midtone at 2.5–31% alpha. With a mouse, a spring-driven wake lifts the glyphs near the pointer along a Support → Midtone → Paper ramp with a faint silver glow. The ambient drift is off (`animate={false}`), and the loop stops once every cell settles, even while the pointer rests. Touch screens and reduced motion get the still field, and without JavaScript the plain backdrop shows.
+- **404 spotlight (OpenSourceUI's Dark Carbon Spotlight):** an Accent-to-Ink stage, a soft overhead light, a vignette and a 3% dot-grid carbon. The original greys are mapped to the tokens. Pure CSS and static.
+- **Attribution:** the footer reads "Some effects from OpenSourceUI" with a link, and the README has a Credits section. Both are required by OpenSourceUI's licence, so keep them while these components are in use.
 
 ## 3D
 
@@ -92,7 +97,7 @@ GSAP only (`components/Motion.tsx`): a brief staggered hero entrance, one-time s
 ## Imagery
 
 - **Portrait:** `Ronak 2.png`, uncropped, 23rem wide on desktop and 15.5rem on phones. It sits on a pad of its own backdrop colour that fades slowly into the page, and its edges fade into that pad through a wide elliptical mask (narrower on phones, where the pad is narrower), so no edge can show.
-- **ASCII name:** once, in the footer (`aria-hidden`), sized to the measured monospace character width so it spans the content width. It rests in Accent with a faint Support sheen and brightens subtly near the pointer.
+- **ASCII name:** once, in the footer (`aria-hidden`), sized to the measured monospace character width so it spans the content width. It rests in Accent with a faint Support sheen. With a mouse, `components/AsciiNameWake.tsx` redraws its own characters on a canvas with the ASCII field's spring wake, and nothing else (no background field). Within about 170px of the pointer the characters lift a little and brighten toward a soft Midtone, never Paper. They scramble briefly while the pointer moves, then settle back into the name, and the loop stops. Touch screens, reduced motion and no-JS keep the plain `<pre>`.
 - **Share image:** `app/opengraph-image.png`, rendered from `scripts/og/og.html` by `scripts/og/render-og.mjs`. Keep it in step with the hero copy.
 
 ## SEO
@@ -138,4 +143,5 @@ The site never calls GitHub at runtime. If a stats refresh fails its sanity chec
 ## References (inspiration only; nothing copied)
 
 - **Ethan+ 404** ([fell-through](https://ethanplus.ai/fell-through)): the principle of a playful physical 404 with an immediate way home. Ronak's geometry, copy and layout are his own.
+- **OpenSourceUI** ([opensourceui.in](https://opensourceui.in)): the ASCII field, the annotated text and the dark carbon spotlight are its components, adapted and recoloured, and used under its Personal & Non-Commercial License with attribution.
 - **DesignTaste moodboard:** https://designtaste.wtf/?list=dt_x6t2ufcv (calm dark spacing, a portrait beside readable prose, a serif quote against sans-serif body, a clear 404 recovery route).
