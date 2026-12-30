@@ -44,13 +44,52 @@ function monthlyTotals(days: Day[]) {
   return [...totals.entries()];
 }
 
+/*
+ * On narrow cards the year is shown as three stacked blocks of about four
+ * months each, split at month starts, so nothing scrolls sideways. Every
+ * block uses the same column count, so the cells match in size.
+ */
+function thirds(weeks: Day[][]) {
+  const starts = monthLabels(weeks).map((m) => m.col);
+  const target = weeks.length / 3;
+  const cut = (n: number) => starts.reduce((a, b) => (Math.abs(b - target * n) < Math.abs(a - target * n) ? b : a));
+  const a = cut(1);
+  const b = cut(2);
+  return [weeks.slice(0, a), weeks.slice(a, b), weeks.slice(b)].filter((w) => w.length);
+}
+
+function Heatmap({ weeks, cols, className }: { weeks: Day[][]; cols: number; className?: string }) {
+  return (
+    <div className={`${styles.heatmap} ${className ?? ""}`} style={{ ["--weeks" as string]: cols }}>
+      <div className={styles.months} aria-hidden="true">
+        {monthLabels(weeks).map((m) => (
+          <span key={`${m.col}-${m.label}`} style={{ gridColumn: `${m.col + 1} / span 4` }}>
+            {m.label}
+          </span>
+        ))}
+      </div>
+      <div className={styles.weekdays} aria-hidden="true">
+        {WEEKDAYS.map((d, i) => (
+          <span key={i}>{d}</span>
+        ))}
+      </div>
+      <div className={styles.cells} aria-hidden="true">
+        {weeks.flat().map((d) => (
+          <span key={d.date} data-level={d.level} data-tip={tip(d)} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const tip = (d: Day) =>
   `${d.count === 0 ? "No" : d.count} contribution${d.count === 1 ? "" : "s"} on ${longDate(d.date)}`;
 
 export function GitHubStats() {
   const { overview, languages, streak, days, updated, profile } = stats;
   const weeks = weeksOf(days);
-  const months = monthLabels(weeks);
+  const parts = thirds(weeks);
+  const partCols = Math.max(...parts.map((p) => p.length));
   const busiest = days.reduce((a, b) => (b.count > a.count ? b : a), days[0]);
   const activeDays = days.filter((d) => d.count > 0).length;
 
@@ -183,30 +222,14 @@ export function GitHubStats() {
             </p>
 
             <HeatmapTooltip>
-              <div
-                className={styles.scroller}
-                tabIndex={0}
-                role="group"
-                aria-label="Contribution graph. Scroll sideways to see the whole year."
-              >
-                <div className={styles.heatmap} style={{ ["--weeks" as string]: weeks.length }}>
-                  <div className={styles.months} aria-hidden="true">
-                    {months.map((m) => (
-                      <span key={`${m.col}-${m.label}`} style={{ gridColumn: `${m.col + 1} / span 4` }}>
-                        {m.label}
-                      </span>
-                    ))}
-                  </div>
-                  <div className={styles.weekdays} aria-hidden="true">
-                    {WEEKDAYS.map((d, i) => (
-                      <span key={i}>{d}</span>
-                    ))}
-                  </div>
-                  <div className={styles.cells} aria-hidden="true">
-                    {days.map((d) => (
-                      <span key={d.date} data-level={d.level} data-tip={tip(d)} />
-                    ))}
-                  </div>
+              <div className={styles.calWrap} role="group" aria-label="Contribution graph for the last 12 months">
+                {/* The whole year in one strip, where the card is wide enough */}
+                <Heatmap weeks={weeks} cols={weeks.length} className={styles.full} />
+                {/* Narrow cards: three blocks of about four months, no sideways scrolling */}
+                <div className={styles.parts}>
+                  {parts.map((p) => (
+                    <Heatmap key={p[0][0].date} weeks={p} cols={partCols} />
+                  ))}
                 </div>
               </div>
             </HeatmapTooltip>

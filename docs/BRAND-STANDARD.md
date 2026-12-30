@@ -64,7 +64,7 @@ Self-hosted WOFF2 files from `assets/fonts`, served from `public/fonts` with the
   5. On GitHub: overview, languages, streaks and the contribution calendar, with one snapshot note.
   6. Get in touch: Email and Elsewhere cards.
   7. Footer: the full-width ASCII name, then the logo, © line and "Back to top".
-- **Phones:** every grid becomes one column. The calendar scrolls sideways without a scrollbar, starts at the most recent weeks and fades the edge with more to see. The ASCII name is hidden below 30rem.
+- **Phones:** every grid becomes one column. The contribution calendar never scrolls sideways. Where its card is narrower than 44rem (a container query), the year shows as three stacked blocks of about four months each, split at month starts, with equal-sized cells capped near the desktop size. Tapping a cell keeps its tooltip open until the next tap or a scroll, and the tooltip stays inside the graph. The ASCII name is hidden below 30rem.
 
 ## Components
 
@@ -121,7 +121,7 @@ The site never calls GitHub at runtime. If a stats refresh fails its sanity chec
 
 - [ ] Normal text has at least 4.5:1 contrast; large text and control edges at least 3:1. Keyboard focus always shows the ring.
 - [ ] A skip link is present, tab order is logical, the phone menu closes on Escape and returns focus, and "Back home" comes before the 404 scene.
-- [ ] The contribution calendar is a focusable scroll region with a label, and its monthly totals are available as a table.
+- [ ] The contribution calendar is a labelled group that fits without sideways scrolling at every width, and its monthly totals are available as a table.
 - [ ] The page works with reduced motion, without WebGL and without JavaScript.
 - [ ] Nothing overflows horizontally from 320px to 2560px, in landscape phones or at 200% zoom.
 - [ ] The About text and quote are verbatim.
