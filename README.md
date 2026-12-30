@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.webp" width="820" alt="The home page: a chrome 3D logo above the name Ronak Chavda in large type">
+  <img src="docs/screenshots/home.webp" width="820" alt="The home page: a chrome 3D logo above the name Ronak Chavda in large type, over a faint field of ASCII characters">
 </p>
 
 I'm Ronak, a 15-year-old aspiring developer from Gujarat, India. This is the site I built to show my projects and how to reach me. More about me is on the [site](https://ronakchavda.dev) and my [GitHub profile](https://github.com/RonakChavda-Dev).
@@ -26,8 +26,8 @@ I'm Ronak, a 15-year-old aspiring developer from Gujarat, India. This is the sit
 - **Accessible and static.** A static export with self-hosted fonts and no third-party requests. It works with the keyboard, reduced motion, no WebGL and no JavaScript.
 
 <p align="center">
-  <img src="docs/screenshots/projects.webp" width="404" alt="The Projects list with a chrome glyph, description, stack and links for each project">
-  <img src="docs/screenshots/404.webp" width="404" alt="The 404 page with a Back home button and a tray of fallen chrome symbols">
+  <img src="docs/screenshots/projects.webp" width="404" alt="The Projects list: four projects, each with a chrome glyph, description, stack and links">
+  <img src="docs/screenshots/404.webp" width="404" alt="The 404 page under a soft overhead spotlight, with a Back home button and a tray of fallen chrome symbols">
 </p>
 
 **Built with** Next.js 16 (static export), React 19, TypeScript, three.js, GSAP and CSS Modules.
