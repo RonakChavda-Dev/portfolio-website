@@ -2,7 +2,7 @@
 
 All notable changes to [ronakchavda.dev](https://ronakchavda.dev). Versions follow [semantic versioning](https://semver.org).
 
-## [Unreleased]
+## [3.1.0] - 2026-12-31
 
 ### Added
 
@@ -10,11 +10,12 @@ All notable changes to [ronakchavda.dev](https://ronakchavda.dev). Versions foll
 - Four hand-drawn silver marks: an underline in the hero line, and in About a wavy line under "didn't work", a highlight on "re-learn programming" and a double underline under "and, preferably, pay me for". Each draws in once.
 - The footer's ASCII name reacts to the mouse with the same wake as the hero field: its characters lift, brighten softly and settle back.
 - A soft overhead spotlight with a faint carbon dot grid on the 404 page.
-- These three effects are adapted from [OpenSourceUI](https://opensourceui.in), credited in the footer and the README.
+- The ASCII field, its footer wake, the hand-drawn marks and the 404 spotlight are adapted from [OpenSourceUI](https://opensourceui.in) and credited in the footer and the README.
 
 ### Changed
 
 - On phones and tablets the contribution calendar no longer scrolls sideways. It shows the year as three stacked blocks of about four months each. Tapping a day keeps its tooltip open, and the tooltip stays on screen.
+- The README screenshots show the current site, with all four projects in the Projects shot.
 
 ## [3.0.2] - 2026-12-28
 
@@ -63,6 +64,7 @@ A complete rebuild of the site.
 
 - A redesign with a light/dark theme, a new hero and new sections.
 
+[3.1.0]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v3.0.2...v3.1.0
 [3.0.2]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v3.0.1...v3.0.2
 [3.0.1]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/RonakChavda-Dev/portfolio-website/compare/v2.0.0...v3.0.0
