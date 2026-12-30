@@ -24,16 +24,15 @@
 /* The ASCII name spans the content width: its font size is derived from the
    container width and the longest line, so it never overflows or looks lost. */
 .asciiWrap {
+  position: relative;
   container-type: inline-size;
   overflow: hidden;
+  /* Room for the wake's small lift above the first row */
+  padding-top: 0.3rem;
 }
-@property --glow-r {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-/* Characters rest in Accent, with a faint Support sheen on the top rows, and brighten
-   subtly near the pointer: a radial gradient clipped to the glyphs, not a blurred overlay. */
+/* Characters rest in Accent, with a faint Support sheen on the top rows.
+   With a mouse, AsciiNameWake redraws them on a canvas with the field's
+   cursor wake, and the <pre> text turns transparent underneath. */
 .ascii {
   margin: 0;
   width: max-content;
@@ -45,22 +44,14 @@
   letter-spacing: 0;
   white-space: pre;
   color: var(--sg-accent);
-  background:
-    radial-gradient(
-      var(--glow-r) circle at var(--ax, -999px) var(--ay, -999px),
-      rgb(var(--midtone-rgb) / 0.4),
-      rgb(var(--support-rgb) / 0.5) 45%,
-      rgb(var(--support-rgb) / 0) 100%
-    ),
-    linear-gradient(180deg, var(--sg-support), var(--sg-accent) 70%);
+  background: linear-gradient(180deg, var(--sg-support), var(--sg-accent) 70%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  transition: --glow-r 0.8s var(--ease-out);
   user-select: none;
 }
-.footer[data-glowing] .ascii {
-  --glow-r: 170px;
+.asciiWrap[data-wake] .ascii {
+  background: none;
 }
 @supports not ((background-clip: text) or (-webkit-background-clip: text)) {
   .ascii {
@@ -100,7 +91,23 @@
 .meta {
   color: var(--muted);
   font-size: 0.875rem;
+}
+.credit {
   white-space: nowrap;
+}
+/* OpenSourceUI attribution, required by its licence: visible but quiet */
+.credit a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--midtone-rgb) / 0.35);
+  text-underline-offset: 0.2em;
+  transition: color 0.35s, text-decoration-color 0.35s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .credit a:hover {
+    color: var(--sg-paper);
+    text-decoration-color: rgb(var(--paper-rgb) / 0.6);
+  }
 }
 .top {
   display: inline-flex;

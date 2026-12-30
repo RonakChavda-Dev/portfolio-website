@@ -13,7 +13,12 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className={styles.page}>
-      <div className={styles.backdrop} aria-hidden="true" />
+      {/* Dark Carbon Spotlight, from OpenSourceUI (https://opensourceui.in), recoloured */}
+      <div className={styles.backdrop} aria-hidden="true">
+        <div className={styles.spot} />
+        <div className={styles.vignette} />
+        <div className={styles.carbon} />
+      </div>
       <header className={`container ${styles.header}`}>
         <a href="/" className={styles.logo} aria-label="Ronak Chavda, home">
           <LogoMark className={styles.mark} />

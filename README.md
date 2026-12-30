@@ -70,6 +70,10 @@ The site is hosted on Cloudflare Pages. It uses the build command `npm run build
 
 Changes are listed in the [changelog](CHANGELOG.md) and published as [releases](https://github.com/RonakChavda-Dev/portfolio-website/releases).
 
+## Credits
+
+Three effects are adapted from [OpenSourceUI](https://opensourceui.in) by Bidyut Kundu: the hero's ASCII field (`components/AsciiField.tsx`) and its cursor wake on the footer name (`components/AsciiNameWake.tsx`), the hand-drawn text marks (`components/Annotate.tsx`) and the 404 page's dark carbon spotlight (`app/not-found.module.css`). They are used under the [OpenSourceUI Personal & Non-Commercial License](https://opensourceui.in/license).
+
 ## Licence
 
-The code is [MIT](LICENSE.md). The personal material in `assets/` (my name, photos, logo and writing) is not for reuse.
+The code is [MIT](LICENSE.md), except the OpenSourceUI adaptations listed under Credits, which keep their own licence. The personal material in `assets/` (my name, photos, logo and writing) is not for reuse.

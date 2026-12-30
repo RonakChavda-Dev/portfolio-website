@@ -6,15 +6,56 @@
   flex-direction: column;
   overflow: hidden;
 }
-/* Ink backdrop with faint neutral drifts that fade to zero before any edge */
+/* Dark Carbon Spotlight, from OpenSourceUI
+   (https://opensourceui.in/components/dark-carbon-spotlight-background).
+   Copyright (c) 2026 Bidyut Kundu (OpenSourceUI). Used and modified under the
+   OpenSourceUI Personal & Non-Commercial License (https://opensourceui.in/license);
+   not covered by this repository's MIT licence.
+   Changes: the original's neutral greys and pure black are mapped to the
+   Silver Gelatin tokens (Accent -> Ink, never #000), Tailwind is ported to CSS,
+   and on wide screens the light is centred over the object tray. Static. */
 .backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(45% 45% at 100% 100%, rgb(var(--midtone-rgb) / 0.05), rgb(var(--midtone-rgb) / 0) 70%),
-    radial-gradient(45% 40% at 0% 0%, rgb(var(--support-rgb) / 0.16), rgb(var(--support-rgb) / 0) 70%),
-    var(--sg-ink);
+  --spot-x: 50%;
+  background: radial-gradient(
+    circle at var(--spot-x) 12%,
+    var(--sg-accent) 0%,
+    rgb(var(--accent-rgb) / 0.45) 36%,
+    rgb(var(--ink-rgb) / 0) 68%
+  ),
+  var(--sg-ink);
+}
+@media (min-width: 60rem) {
+  .backdrop {
+    --spot-x: 66%;
+  }
+}
+/* The overhead light */
+.spot {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background: radial-gradient(
+    circle at var(--spot-x) 0%,
+    rgb(var(--paper-rgb) / 0.14) 0%,
+    rgb(var(--paper-rgb) / 0) 46%
+  );
+}
+/* Vignette: Ink closing in on the corners */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgb(var(--ink-rgb) / 0) 42%, rgb(var(--ink-rgb) / 0.75) 100%);
+}
+/* The carbon: a 4px dot grid at 3% */
+.carbon {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: radial-gradient(circle at center, rgb(var(--paper-rgb) / 0.7) 1px, transparent 1px);
+  background-size: 4px 4px;
 }
 
 .header {

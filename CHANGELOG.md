@@ -2,6 +2,16 @@
 
 All notable changes to [ronakchavda.dev](https://ronakchavda.dev). Versions follow [semantic versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- A quiet ASCII character field behind the hero. It thickens and brightens a little around a mouse pointer, then settles and stops. It stays still on touch screens and with reduced motion.
+- Four hand-drawn silver marks: an underline in the hero line, and in About a wavy line under "didn't work", a highlight on "re-learn programming" and a double underline under "and, preferably, pay me for". Each draws in once.
+- The footer's ASCII name reacts to the mouse with the same wake as the hero field: its characters lift, brighten softly and settle back.
+- A soft overhead spotlight with a faint carbon dot grid on the 404 page.
+- These three effects are adapted from [OpenSourceUI](https://opensourceui.in), credited in the footer and the README.
+
 ## [3.0.2] - 2026-12-28
 
 ### Changed

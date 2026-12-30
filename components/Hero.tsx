@@ -1,11 +1,18 @@
+import { annotateText, assertPhrases } from "./Annotate";
+import { AsciiField } from "./AsciiField";
 import { HeroObject } from "./HeroObject";
 import { heroLines } from "@/lib/content";
 import styles from "./Hero.module.css";
+
+// One quiet pen underline in the hero line
+const heroMarks = [{ phrase: "someday", variant: "underline" as const }];
+assertPhrases(heroLines, heroMarks.map((m) => m.phrase));
 
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.backdrop} aria-hidden="true" />
+      <AsciiField />
       <div className={`container ${styles.inner}`}>
         <div className={styles.stage}>
           <div className={styles.object} data-hero>
@@ -21,7 +28,7 @@ export function Hero() {
           <p className={styles.lead}>
             {heroLines.map((line) => (
               <span key={line} className={styles.leadLine}>
-                {line}
+                {annotateText(line, heroMarks)}
               </span>
             ))}
           </p>

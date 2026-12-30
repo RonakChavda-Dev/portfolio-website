@@ -51,6 +51,27 @@ export function Motion() {
         });
       });
 
+      // Hand-drawn marks draw in once, left to right. The hero's waits for the entrance.
+      gsap.utils.toArray<HTMLElement>("[data-annotate]").forEach((el) => {
+        const svg = el.querySelector("svg");
+        if (!svg) return;
+        const inHero = !!el.closest("[data-hero]");
+        const timing = inHero
+          ? { delay: 1.05 }
+          : { scrollTrigger: { trigger: el, start: "top 82%", once: true }, delay: 0.25 };
+        gsap.fromTo(
+          svg,
+          { clipPath: "inset(-50% 100% -50% -10%)" },
+          {
+            clipPath: "inset(-50% -10% -50% -10%)",
+            duration: el.dataset.annotate === "highlight" ? 0.9 : 0.85,
+            ease: "power2.inOut",
+            clearProps: "clipPath",
+            ...timing,
+          },
+        );
+      });
+
       // Stats count up once, the first time they scroll into view
       const nf = new Intl.NumberFormat("en-GB");
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {

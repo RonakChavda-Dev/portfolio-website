@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { AnnotateDefs } from "@/components/Annotate";
 import { ChromeDefs } from "@/components/ChromeGlyph";
 import { Contact } from "@/components/Contact";
 import { GitHubStats } from "@/components/GitHubStats";
@@ -15,6 +16,7 @@ export default function Home() {
     <>
       <div id="top" />
       <ChromeDefs />
+      <AnnotateDefs />
       <SiteHeader items={navItems} />
       <main id="main" tabIndex={-1}>
         <Hero />

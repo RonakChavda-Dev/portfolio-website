@@ -1,5 +1,18 @@
 import { aboutParagraphs, quote, quoteAuthor } from "@/lib/content";
+import { annotateText, assertPhrases } from "./Annotate";
 import styles from "./About.module.css";
+
+/*
+ * Three marks on the verbatim About text (Ronak's picks, 31 Dec 2026): an
+ * error squiggle under the code that "didn't work", the turning point and the
+ * cheeky ending. The characters are unchanged; the marks are decorative.
+ */
+const aboutMarks = [
+  { phrase: "didn't work", variant: "wavy" as const },
+  { phrase: "re-learn programming", variant: "highlight" as const },
+  { phrase: "and, preferably, pay me for", variant: "doubleUnderline" as const },
+];
+assertPhrases(aboutParagraphs, aboutMarks.map((m) => m.phrase));
 
 export function About() {
   const [greeting, ...rest] = aboutParagraphs;
@@ -41,7 +54,7 @@ export function About() {
           <div className={styles.text} data-reveal>
             <p className={styles.greeting}>{greeting}</p>
             {rest.map((p) => (
-              <p key={p}>{p}</p>
+              <p key={p}>{annotateText(p, aboutMarks)}</p>
             ))}
           </div>
         </div>
